@@ -6,12 +6,14 @@ Thank you for considering contributing to the External Resource Checker! This do
 
 - [Code of Conduct](#code-of-conduct)
 - [Project Structure](#project-structure)
+- [Contributing as a Non-Technical Team Member](#contributing-as-a-non-technical-team-member)
 - [Getting Started](#getting-started)
 - [Development Workflow](#development-workflow)
 - [Adding New Detection Features](#adding-new-detection-features)
 - [UI Component Guidelines](#ui-component-guidelines)
 - [Testing](#testing)
-- [Documentation](#documentation)
+- [Database Schema Updates](#database-schema-updates)
+- [Updating Documentation](#updating-documentation)
 - [Submitting Pull Requests](#submitting-pull-requests)
 - [Reporting Issues](#reporting-issues)
 
@@ -37,6 +39,38 @@ website-analyzer/
 ├── public/
 └── ...
 ```
+
+## Contributing as a Non-Technical Team Member
+
+We welcome contributions from team members of all backgrounds and technical skill levels! Here are ways non-technical team members can make valuable contributions:
+
+### Testing and Feedback
+
+1. **User Testing:** Try the tool on different websites and share your experience
+2. **UX Feedback:** Provide feedback on the interface, reporting, and overall user experience
+3. **Bug Reporting:** Report any issues you encounter using the [Issue Template](https://github.com/kvanrooyen-inv/external-resource-verifier/issues/new)
+
+### Documentation
+
+1. **User Guides:** Help create or improve user-facing documentation
+2. **Use Case Examples:** Document real-world examples of how the tool can be used
+3. **Copywriting:** Improve error messages, tooltips, and other UI text
+
+### Feature Suggestions
+
+1. **New Checks:** Suggest new web technologies or patterns that the tool should detect
+2. **Reporting Improvements:** Provide ideas for better ways to present analysis results
+3. **Workflow Enhancements:** Recommend improvements to the overall workflow
+
+### How to Contribute Non-Technical Content
+
+1. For content suggestions, create a new issue with the "content" or "documentation" label
+2. For direct text contributions, you can:
+   - Edit markdown files directly on GitHub
+   - Submit changes via Pull Request
+   - Share Google Docs or other formats via issues
+
+Your contributions help make this tool more accessible and user-friendly for everyone!
 
 ## Getting Started
 
@@ -209,7 +243,48 @@ When creating UI components, follow these guidelines:
 
 > **Proper testing coming soon. See [#72](https://github.com/kvanrooyen-inv/external-resource-verifier/issues/72) for more details and development.**
 
-## Documentation
+![](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXd2ZzN4cWJmdTU4dHhveGZtcHBod3JheG40YnF1N2NqM3plOTd3ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4JEGvm7EV3KOsYNAvZ/giphy.gif)
+
+## Database Schema Updates
+
+When adding new detection features that require database updates, please note that Supabase schema changes need to be coordinated with the project maintainer.
+
+### Supabase Integration Process
+
+1. **Notify the Maintainer**: When adding new detection features, create an issue tagged with "database" to notify the maintainer that schema changes will be required
+
+2. **Required Information**:
+   - Name of the new detection feature
+   - Data structure (types, format)
+   - Example of the data to be stored
+   - Any relationships to existing data
+
+3. **Schema Updates**: The project maintainer will:
+   - Update the Supabase schema
+   - Update the save-report.js function to include the new data fields
+   - Provide confirmation when the changes are ready
+
+4. **Current Schema**:
+   The current schema includes these fields for detection features:
+   ```
+   - detected_libraries: array
+   - detected_alerts: array
+   - detected_lazy_loading: array
+   - detected_form_validation: array (of form objects)
+   - detected_aria_attributes: array
+   - detected_meta_tags: array
+   - detected_semantic_elements: array
+   - detected_grid_flexbox: array
+   ```
+
+5. **Testing New Features**: Once the schema is updated, we recommend:
+   - Testing with the development environment first
+   - Verifying data is correctly saved and retrieved
+   - Checking the results display correctly in the UI
+
+Never modify the database schema or functions yourself - always coordinate with the maintainer to ensure proper integration.
+
+## Updating Documentation
 
 When adding new features or making significant changes:
 
