@@ -1,0 +1,6 @@
+## External Resource Checker (ERC)
+* [Home](Home)
+* [How to Use](How-to-Use)
+* [Features & Capabilities](Features-&-Capabilities)
+* [FAQ](FAQ)
+* [Contributing Guidelines](Contributing-Guidelines)
