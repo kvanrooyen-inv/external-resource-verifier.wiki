@@ -1,1 +1,0 @@
-# Contriuting Guidelines
